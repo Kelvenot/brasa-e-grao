@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BRASA &amp; GRÃO — Torrefação Artesanal de Altitude</title>
+  <meta name="description" content="Micro-lotes brasileiros de café especial torrados toda semana na Serra da Mantiqueira. Explore perfis sensoriais, curvas de torra interativas e laboratório de extração.">
+  <meta name="theme-color" content="#FAF6F0">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="BRASA &amp; GRÃO — Torrefação Artesanal de Altitude">
+  <meta property="og:description" content="Do terroir de altitude à xícara: micro-lotes, radar sensorial SVG, curva de torra interativa e guia de extração em tempo real.">
+  <meta property="og:image" content="assets/images/hero-pour-over.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <!-- Header com hide-on-scroll -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="BRASA &amp; GRÃO — Voltar ao topo">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.6"/>
+          <g transform="rotate(-24 20 20)">
+            <ellipse cx="20" cy="20" rx="7.5" ry="11" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M20 9.5 C16.4 14.5, 23.6 25.5, 20 30.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">BRASA &amp; GRÃO</span>
+          <span class="brand-sub">Torrefação de Altitude</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a class="nav-link" href="#safras">Safras</a>
+        <a class="nav-link" href="#estudio">Perfil Sensorial</a>
+        <a class="nav-link" href="#extracao">Extração</a>
+        <a class="nav-link" href="#torrefacao">Torrefação</a>
+        <a class="nav-link" href="#clube">Clube</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-icon" id="theme-toggle" type="button" aria-label="Alternar entre Torra Clara e Torra Escura" title="Alternar tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+
+        <button class="bag-btn" id="bag-open" type="button" aria-label="Abrir sacola de degustação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="bag-btn__label">Sacola</span>
+          <span class="bag-count mono-num" id="bag-count">0</span>
+        </button>
+
+        <button class="btn-icon menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu móvel">
+    <a href="#safras">Safras &amp; Micro-Lotes</a>
+    <a href="#estudio">Perfil Sensorial</a>
+    <a href="#extracao">Laboratório de Extração</a>
+    <a href="#torrefacao">Torrefação</a>
+    <a href="#clube">Clube de Degustação</a>
+  </nav>
+
+  <main id="conteudo">
+    <!-- 1. HERO ARQUITETURAL -->
+    <section class="hero" id="inicio">
+      <canvas class="hero-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
+      <div class="hero-radial" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow mono-num">Serra da Mantiqueira · 1.380 m · Safra 2026</span>
+          <h1 class="hero-title">O tempo exato entre a <em>brasa</em> e a xícara.</h1>
+          <p class="hero-subtitle">Micro-lotes brasileiros selecionados na origem, torrados em pequenos lotes toda semana e calibrados para revelar doçura limpa, florais e corpo sedoso.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#safras">
+              <span>Explorar Safras</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="#extracao">Laboratório de Extração</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta__item">
+              <span class="hero-meta__val mono-num">89,5 pts</span>
+              <span class="hero-meta__lbl">Média da safra SCA</span>
+            </div>
+            <div class="hero-meta__item">
+              <span class="hero-meta__val mono-num">72 h</span>
+              <span class="hero-meta__lbl">Da torra até o envio</span>
+            </div>
+            <div class="hero-meta__item">
+              <span class="hero-meta__val mono-num">100%</span>
+              <span class="hero-meta__lbl">Rastreável ao produtor</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <!-- Selo rotativo circular SVG -->
+          <svg class="hero-ring-badge" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <path id="badge-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/>
+            </defs>
+            <text fill="currentColor" font-size="9.5" font-weight="600" letter-spacing="2.2">
+              <textPath href="#badge-circle">TORRA SEMANAL • ORIGEM ÚNICA • </textPath>
+            </text>
+            <circle cx="60" cy="60" r="22" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4"/>
+            <path d="M60 51 C56 56, 64 64, 60 69" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          </svg>
+
+          <div class="hero-arch">
+            <img src="assets/images/hero-pour-over.jpg" alt="Bule de cobre martelado despejando água quente sobre café especial em coador V60 de vidro e xícara de cerâmica escura sobre mesa de nogueira" fetchpriority="high" width="1200" height="900">
+          </div>
+
+          <div class="hero-float-card">
+            <span class="hero-float-card__dot" aria-hidden="true"></span>
+            <div>
+              <div class="hero-float-card__title mono-num">LOTE #048 · 89,5 PTS SCA</div>
+              <div class="hero-float-card__sub">Bourbon Amarelo · Mel &amp; Pêssego</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FAIXA DE TERROIR -->
+    <div class="marquee" aria-label="Destaques de origem e qualidade">
+      <div class="marquee-track mono-num">
+        <span class="marquee-item"><span class="marquee-sep" aria-hidden="true"></span>Mantiqueira de Minas · 1.380 m</span>
+        <span class="marquee-item"><span class="marquee-sep" aria-hidden="true"></span>Alto Caparaó · 91,0 pts SCA</span>
+        <span class="marquee-item"><span class="marquee-sep" aria-hidden="true"></span>Cerrado Mineiro · Chocolate 70%</span>
+        <span class="marquee-item"><span class="marquee-sep" aria-hidden="true"></span>Secagem Suspensa em Terreiro</span>
+        <span class="marquee-item"><span class="marquee-sep" aria-hidden="true"></span>Torra em Tambor de Ferro &amp; Cobre</span>
+        <span class="marquee-item"><span class="marquee-sep" aria-hidden="true"></span>Sem Açúcar · Sem Aromatizantes</span>
+        <!-- duplicado para loop contínuo -->
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-sep"></span>Mantiqueira de Minas · 1.380 m</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-sep"></span>Alto Caparaó · 91,0 pts SCA</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-sep"></span>Cerrado Mineiro · Chocolate 70%</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-sep"></span>Secagem Suspensa em Terreiro</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-sep"></span>Torra em Tambor de Ferro &amp; Cobre</span>
+        <span class="marquee-item" aria-hidden="true"><span class="marquee-sep"></span>Sem Açúcar · Sem Aromatizantes</span>
+      </div>
+    </div>
+
+    <!-- 3. SAFRAS & MICRO-LOTES -->
+    <section class="section" id="safras">
+      <div class="container">
+        <div class="section-header reveal-group">
+          <div class="section-header__copy">
+            <span class="eyebrow">Coleção Atual</span>
+            <h2 class="section-title">Micro-lotes numerados, colhidos no pico de maturação</h2>
+            <p class="section-lead">Cada embalagem sai da torrefação com data exata de descarga, perfil sensorial medido e moagem ajustada ao seu método.</p>
+          </div>
+          <div class="chip-group" role="tablist" aria-label="Filtrar lotes por processo">
+            <button class="chip is-active" type="button" data-filter="todos" role="tab" aria-selected="true">Todos</button>
+            <button class="chip" type="button" data-filter="Cereja Descascado" role="tab" aria-selected="false">Cereja Descascado</button>
+            <button class="chip" type="button" data-filter="Fermentação Lática" role="tab" aria-selected="false">Fermentação Lática</button>
+            <button class="chip" type="button" data-filter="Natural" role="tab" aria-selected="false">Natural</button>
+          </div>
+        </div>
+
+        <div class="lots-grid reveal-group" id="lots-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 4. ESTÚDIO SENSORIAL & CURVA DE TORRA -->
+    <section class="section section-surface" id="estudio">
+      <div class="container">
+        <div class="section-header reveal-group">
+          <div class="section-header__copy">
+            <span class="eyebrow">Ciência da Xícara</span>
+            <h2 class="section-title">Perfil sensorial e anatomia térmica da torra</h2>
+            <p class="section-lead">Compare as notas em seis eixos e percorra minuto a minuto o que acontece dentro do tambor até o instante exato da descarga.</p>
+          </div>
+        </div>
+
+        <div class="studio-grid reveal-group">
+          <!-- Radar Sensorial SVG -->
+          <article class="studio-panel" aria-labelledby="radar-heading">
+            <div class="studio-panel__head">
+              <div>
+                <h3 class="studio-panel__title" id="radar-heading">Radar Sensorial</h3>
+                <p class="studio-panel__sub">Escala comparativa de 0 a 100 pontos</p>
+              </div>
+              <div class="chip-group" id="radar-selector" role="tablist" aria-label="Selecionar lote no radar"></div>
+            </div>
+
+            <div class="radar-wrap">
+              <svg class="radar-svg" id="radar-svg" viewBox="0 0 340 310" role="img" aria-label="Gráfico de radar sensorial do lote selecionado"></svg>
+            </div>
+
+            <div class="radar-summary" id="radar-summary"></div>
+          </article>
+
+          <!-- Curva de Torra Interativa SVG -->
+          <article class="studio-panel" aria-labelledby="roast-heading">
+            <div class="studio-panel__head">
+              <div>
+                <h3 class="studio-panel__title" id="roast-heading">Curva de Torra</h3>
+                <p class="studio-panel__sub">Deslize para inspecionar temperatura e fase</p>
+              </div>
+              <div class="chip-group" id="roast-selector" role="tablist" aria-label="Selecionar perfil de torra">
+                <button class="chip is-active" type="button" data-roast="clara" role="tab" aria-selected="true">Clara</button>
+                <button class="chip" type="button" data-roast="media" role="tab" aria-selected="false">Média</button>
+                <button class="chip" type="button" data-roast="escura" role="tab" aria-selected="false">Média-Escura</button>
+              </div>
+            </div>
+
+            <svg class="roast-svg" id="roast-svg" viewBox="0 0 460 230" role="img" aria-label="Gráfico interativo da curva térmica de torra"></svg>
+
+            <div class="roast-controls">
+              <label for="roast-scrubber" class="sr-only">Percorrer o tempo da curva de torra</label>
+              <input class="studio-range" id="roast-scrubber" type="range" min="0" max="100" value="84">
+              <div class="roast-telemetry">
+                <div class="telemetry-box">
+                  <span class="telemetry-box__lbl">Tempo</span>
+                  <span class="telemetry-box__val mono-num" id="roast-time">08:09</span>
+                </div>
+                <div class="telemetry-box">
+                  <span class="telemetry-box__lbl">Temperatura</span>
+                  <span class="telemetry-box__val mono-num" id="roast-temp">196 °C</span>
+                </div>
+                <div class="telemetry-box">
+                  <span class="telemetry-box__lbl">Taxa (RoR)</span>
+                  <span class="telemetry-box__val mono-num" id="roast-ror">6,4 °C/m</span>
+                </div>
+              </div>
+              <div class="roast-phase-card" id="roast-phase-card">
+                <strong id="roast-phase-title">Primeiro Crack</strong>
+                <span id="roast-phase-desc">A pressão de vapor rompe a parede celular do grão. É o instante decisivo que define o brilho ácido da xícara.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LABORATÓRIO DE EXTRAÇÃO -->
+    <section class="section" id="extracao">
+      <div class="container">
+        <div class="section-header reveal-group">
+          <div class="section-header__copy">
+            <span class="eyebrow">Preparo Guiado</span>
+            <h2 class="section-title">Laboratório interativo de extração</h2>
+            <p class="section-lead">Ajuste xícaras e proporção para recalcular a receita. Inicie o cronômetro para acompanhar o fluxo na jarra e cada despejo.</p>
+          </div>
+        </div>
+
+        <div class="method-tabs reveal-group" id="method-tabs" role="tablist" aria-label="Métodos de preparo"></div>
+
+        <div class="lab-grid reveal-group">
+          <div class="lab-stage" id="lab-stage">
+            <div class="carafe-wrap">
+              <svg class="carafe-svg" id="carafe-svg" viewBox="0 0 260 260" role="img" aria-label="Ilustração animada da extração com nível de café e anel de progresso">
+                <defs>
+                  <clipPath id="carafe-clip">
+                    <path d="M90 140 L170 140 L184 205 Q186 218 172 218 L88 218 Q74 218 76 205 Z"/>
+                  </clipPath>
+                  <linearGradient id="coffee-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#B35322"/>
+                    <stop offset="45%" stop-color="#5B2C16"/>
+                    <stop offset="100%" stop-color="#27140B"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Anel de progresso -->
+                <circle cx="130" cy="130" r="118" fill="none" stroke="var(--border-subtle)" stroke-width="4"/>
+                <circle id="progress-ring" cx="130" cy="130" r="118" fill="none" stroke="var(--accent-primary)" stroke-width="4" stroke-linecap="round" transform="rotate(-90 130 130)" stroke-dasharray="741.4" stroke-dashoffset="741.4"/>
+
+                <!-- Vapor animado -->
+                <g stroke="var(--accent-crema)" stroke-width="2" fill="none" stroke-linecap="round">
+                  <path class="steam-path" d="M114 70 Q108 58 116 46"/>
+                  <path class="steam-path" d="M130 66 Q137 52 128 38"/>
+                  <path class="steam-path" d="M146 70 Q140 58 148 46"/>
+                </g>
+
+                <!-- Jato de água durante despejo -->
+                <path id="pour-stream" d="M130 42 L130 92" stroke="var(--accent-crema)" stroke-width="3" stroke-linecap="round" opacity="0" style="transition: opacity 220ms ease"/>
+
+                <!-- Coador V60 -->
+                <path d="M90 74 L170 74 L138 122 L122 122 Z" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M100 88 Q130 96 160 88" stroke="var(--accent-primary)" stroke-width="2" fill="none" opacity="0.6"/>
+                <rect x="108" y="122" width="44" height="8" rx="3" fill="var(--bg-elevated)" stroke="var(--text-primary)" stroke-width="2"/>
+
+                <!-- Gotas de café -->
+                <path id="coffee-drip" d="M130 130 L130 210" stroke="#7A3818" stroke-width="2.4" stroke-dasharray="6 8" opacity="0" style="transition: opacity 220ms ease"/>
+
+                <!-- Líquido dentro da jarra (clipPath) -->
+                <g clip-path="url(#carafe-clip)">
+                  <rect id="carafe-liquid" x="70" y="218" width="120" height="82" fill="url(#coffee-grad)" style="transition: y 320ms ease-out"/>
+                  <ellipse id="carafe-crema" cx="130" cy="218" rx="54" ry="4" fill="#D7A15E" opacity="0.85" style="transition: cy 320ms ease-out, opacity 220ms ease"/>
+                </g>
+
+                <!-- Contorno da jarra de vidro e alça -->
+                <path d="M174 152 Q204 152 198 186 Q194 206 180 202" fill="none" stroke="var(--text-primary)" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M90 140 L170 140 L184 205 Q186 218 172 218 L88 218 Q74 218 76 205 Z" fill="none" stroke="var(--text-primary)" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M94 154 L88 198" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.32"/>
+              </svg>
+            </div>
+
+            <div class="timer-readout">
+              <div class="timer-clock mono-num" id="timer-clock">00:00</div>
+              <div class="timer-phase-label" id="timer-phase">Pronto para iniciar</div>
+            </div>
+
+            <div class="timer-actions">
+              <button class="btn btn-primary" id="timer-start" type="button">Iniciar Extração</button>
+              <button class="btn btn-secondary" id="timer-reset" type="button">Reiniciar</button>
+            </div>
+          </div>
+
+          <div class="lab-controls">
+            <div>
+              <h3 class="studio-panel__title" id="lab-method-title">Hario V60</h3>
+              <p class="studio-panel__sub" id="lab-method-tagline">Clareza aromática e camadas cítricas</p>
+            </div>
+
+            <div class="lab-sliders">
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="cups-range">Xícaras</label>
+                  <span class="mono-num" id="cups-val">2 xícaras</span>
+                </div>
+                <input class="studio-range" id="cups-range" type="range" min="1" max="4" step="1" value="2">
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="ratio-range">Proporção</label>
+                  <span class="mono-num" id="ratio-val">1:16</span>
+                </div>
+                <input class="studio-range" id="ratio-range" type="range" min="14" max="17" step="1" value="16">
+              </div>
+            </div>
+
+            <div class="recipe-specs">
+              <div class="spec-card">
+                <span class="spec-card__lbl">Café</span>
+                <span class="spec-card__val mono-num" id="spec-coffee">18 g</span>
+              </div>
+              <div class="spec-card">
+                <span class="spec-card__lbl">Água</span>
+                <span class="spec-card__val mono-num" id="spec-water">288 ml</span>
+              </div>
+              <div class="spec-card">
+                <span class="spec-card__lbl">Temperatura</span>
+                <span class="spec-card__val mono-num" id="spec-temp">93 °C</span>
+              </div>
+              <div class="spec-card">
+                <span class="spec-card__lbl">Tempo total</span>
+                <span class="spec-card__val mono-num" id="spec-time">03:00</span>
+              </div>
+            </div>
+
+            <p class="studio-panel__sub"><strong>Moagem recomendada:</strong> <span id="spec-grind">Média-fina (sal refinado grosso)</span></p>
+
+            <ol class="brew-steps" id="brew-steps"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TORREFAÇÃO, GRAVURA BOTÂNICA & ESTATÍSTICAS -->
+    <section class="section section-surface" id="torrefacao">
+      <div class="container">
+        <div class="roastery-grid reveal-group">
+          <div class="roastery-media">
+            <img src="assets/images/editorial-roastery.jpg" alt="Torrador antigo de ferro fundido e cobre martelado descarregando grãos frescos na bandeja de latão sob feixes de luz da manhã" loading="lazy" width="1200" height="800">
+          </div>
+
+          <div class="roastery-copy">
+            <span class="eyebrow">Nossa Casa</span>
+            <h2 class="section-title">Torra pequena, respeito integral ao produtor</h2>
+            <blockquote class="editorial-quote">Café especial não precisa de disfarce. Quando o grão é colhido maduro na altitude certa, nosso trabalho no tambor é apenas não atrapalhar.</blockquote>
+            <span class="quote-author">— Henrique Alencar · Mestre Torrador, São Lourenço (MG)</span>
+            <p class="studio-panel__sub">Compramos diretamente de 14 famílias produtoras em Minas Gerais e no Espírito Santo, pagando acima do preço de bolsa e compartilhando cada laudo de torra com a lavoura de origem.</p>
+          </div>
+        </div>
+
+        <!-- Number Odometer aplicado exclusivamente em estatísticas de prova -->
+        <div class="stats-strip reveal-group" id="stats-strip">
+          <div class="stat-item">
+            <span class="stat-num mono-num" data-count="1380" data-suffix=" m">1.380 m</span>
+            <span class="stat-label">Altitude média dos lotes</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num mono-num" data-count="89.5" data-decimals="1" data-suffix=" pts">89,5 pts</span>
+            <span class="stat-label">Pontuação média SCA 2026</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num mono-num" data-count="14" data-suffix="">14</span>
+            <span class="stat-label">Famílias produtoras parceiras</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num mono-num" data-count="72" data-suffix=" h">72 h</span>
+            <span class="stat-label">Máximo entre torra e envio</span>
+          </div>
+        </div>
+
+        <div class="botanical-band reveal-group">
+          <div class="botanical-band__art">
+            <img src="assets/images/botanical-engraving-banner.jpg" alt="Gravura botânica em cobre e sépia de um ramo de Coffea arabica com flores brancas, frutos maduros e corte transversal do grão" loading="lazy" width="1280" height="720">
+          </div>
+          <div class="botanical-band__notes">
+            <span class="eyebrow">Estudo Botânico</span>
+            <h3><em>Coffea arabica</em></h3>
+            <p class="studio-panel__sub">Entre a florada branca na primavera e a colheita seletiva do fruto maduro passam-se cerca de nove meses. Cada semente carrega duas metades envoltas pelo pergaminho e pela mucilagem açucarada.</p>
+            <div>
+              <span class="tag tag-olive">Colheita seletiva manual</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CLUBE DE DEGUSTAÇÃO -->
+    <section class="section" id="clube">
+      <div class="container">
+        <div class="club-card reveal-group">
+          <div class="club-copy">
+            <span class="eyebrow">Assinatura Local</span>
+            <h2 class="section-title">Receba o micro-lote da semana no seu ritmo</h2>
+            <p class="section-lead">Sem fidelidade ou cobrança automática nesta demonstração local. Reserve sua preferência para simular a inscrição completa.</p>
+            <ul class="club-perks">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Carta impressa com curva de torra e origem</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Moagem ajustada sob medida sem custo extra</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Pause ou alterne entre perfis quando quiser</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <form class="club-form" id="club-form" novalidate>
+              <div class="field">
+                <label for="club-name">Seu nome</label>
+                <input id="club-name" name="name" type="text" placeholder="Ex.: Marina Costa" required>
+              </div>
+              <div class="field">
+                <label for="club-email">Seu e-mail</label>
+                <input id="club-email" name="email" type="email" placeholder="marina@exemplo.com.br" required>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="club-profile">Perfil favorito</label>
+                  <select id="club-profile" name="profile">
+                    <option value="Torra Clara">Torra Clara (Floral &amp; Cítrico)</option>
+                    <option value="Torra Média">Torra Média (Equilibrado)</option>
+                    <option value="Torra Média-Escura">Média-Escura (Chocolate)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="club-freq">Frequência</label>
+                  <select id="club-freq" name="freq">
+                    <option value="Quinzenal · 250 g">Quinzenal · 250 g</option>
+                    <option value="Mensal · 500 g">Mensal · 500 g</option>
+                    <option value="Semanal · 250 g">Semanal · 250 g</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">Confirmar Reserva Local</button>
+              <p id="club-error" class="studio-panel__sub" style="color: var(--accent-danger);" role="alert" hidden></p>
+            </form>
+
+            <div class="club-success" id="club-success" hidden>
+              <svg class="checkmark-svg" id="club-check" viewBox="0 0 52 52" aria-hidden="true">
+                <circle class="checkmark-circle" cx="26" cy="26" r="24"/>
+                <path class="checkmark-check" d="M15 27 L23 35 L38 18"/>
+              </svg>
+              <h3>Reserva confirmada localmente</h3>
+              <p class="studio-panel__sub" id="club-success-msg">Preparamos sua preferência na demonstração.</p>
+              <button class="btn btn-secondary btn-sm" id="club-reset" type="button">Alterar preferência</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#inicio">
+            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.6"/>
+              <g transform="rotate(-24 20 20)">
+                <ellipse cx="20" cy="20" rx="7.5" ry="11" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M20 9.5 C16.4 14.5, 23.6 25.5, 20 30.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">BRASA &amp; GRÃO</span>
+              <span class="brand-sub">Torrefação de Altitude</span>
+            </span>
+          </a>
+          <p class="studio-panel__sub" style="margin-top: var(--space-4); max-width: 36ch;">Rua das Oliveiras, 142 — Centro Histórico<br>São Lourenço, MG · Demonstração local sem backend.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navegação</h3>
+          <ul class="footer-links">
+            <li><a href="#safras">Safras &amp; Micro-Lotes</a></li>
+            <li><a href="#estudio">Radar &amp; Curva de Torra</a></li>
+            <li><a href="#extracao">Laboratório de Extração</a></li>
+            <li><a href="#torrefacao">Nossa Torrefação</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Sistema Visual</h3>
+          <ul class="footer-links">
+            <li><span>HTML5 · CSS3 Tokens · JS Vanilla</span></li>
+            <li><span>6 artes autorais + SVG interativos</span></li>
+            <li><button class="btn btn-ghost btn-sm" id="open-ds-modal" type="button" style="margin-top: var(--space-2);">Design System &amp; 17 Checks</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 BRASA &amp; GRÃO — Peça vitrine local de capacidade visual.</span>
+        <span class="mono-num">WCAG AA/AAA · Zero dependências de build</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop compartilhado -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Modal: Ficha Sensorial do Lote -->
+  <div class="modal" id="lot-modal" role="dialog" aria-modal="true" aria-labelledby="lot-modal-title" hidden>
+    <div class="modal-header">
+      <div>
+        <span class="eyebrow mono-num" id="lot-modal-code">LOTE #048</span>
+        <h2 id="lot-modal-title" style="margin-top: 6px;">Alto do Capivari</h2>
+      </div>
+      <button class="btn-icon" type="button" data-close-overlay aria-label="Fechar ficha sensorial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="lot-modal-content"></div>
+  </div>
+
+  <!-- Modal: Design System & 17 Checks -->
+  <div class="modal" id="ds-modal" role="dialog" aria-modal="true" aria-labelledby="ds-modal-title" hidden>
+    <div class="modal-header">
+      <div>
+        <span class="eyebrow">Cérebro Obsidian · Qualidade</span>
+        <h2 id="ds-modal-title" style="margin-top: 6px;">Design System &amp; 17 Checks</h2>
+      </div>
+      <button class="btn-icon" type="button" data-close-overlay aria-label="Fechar painel de design system">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p class="studio-panel__sub" style="margin-bottom: var(--space-4);">Tokens em três camadas documentados em <strong>DESIGN.md</strong> e <strong>css/tokens.css</strong>, validando o checklist completo antes da entrega.</p>
+    <ul class="checks-list" id="checks-list"></ul>
+  </div>
+
+  <!-- Drawer: Sacola de Degustação -->
+  <aside class="drawer" id="bag-drawer" aria-label="Sacola de degustação" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 style="font-size: 1.45rem;">Sacola</h2>
+        <span class="studio-panel__sub">Simulação local sem pagamento</span>
+      </div>
+      <button class="btn-icon" type="button" data-close-overlay aria-label="Fechar sacola">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="bag-body"></div>
+
+    <div class="drawer-footer" id="bag-footer">
+      <div style="display:flex; justify-content:space-between; align-items:baseline;">
+        <span class="studio-panel__sub">Subtotal estimado</span>
+        <strong class="mono-num" id="bag-subtotal" style="font-family:var(--font-display); font-size:1.55rem;">R$ 0,00</strong>
+      </div>
+      <button class="btn btn-primary" id="bag-checkout" type="button">Finalizar Degustação Local</button>
+    </div>
+  </aside>
+
+  <!-- Toasts (com Desfazer) -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts clássicos em ordem (compatíveis com file:// e http://) -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/canvas-ambient.js"></script>
+  <script defer src="js/visualizations.js"></script>
+  <script defer src="js/extraction-lab.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

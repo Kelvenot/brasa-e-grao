@@ -1,0 +1,168 @@
+/* ==========================================================================
+   BRASA & GRÃO — Tokens de Design (3 camadas: primitivos, semânticos, componente)
+   Todos os neutros e sombras derivam do matiz quente do espresso/cobre.
+   ========================================================================== */
+
+:root {
+  /* 1. Primitivos — Escala Espresso & Alabastro */
+  --raw-alabaster-50: #FFFDF9;
+  --raw-alabaster-100: #FAF6F0;
+  --raw-alabaster-200: #F3ECE1;
+  --raw-alabaster-300: #E7DCCB;
+
+  --raw-espresso-950: #130E0B;
+  --raw-espresso-900: #19120E;
+  --raw-espresso-850: #1C1511;
+  --raw-espresso-800: #241B16;
+  --raw-espresso-700: #35271F;
+  --raw-espresso-600: #59473B;
+  --raw-espresso-500: #766153;
+  --raw-espresso-400: #A4907E;
+  --raw-espresso-300: #CBBBA9;
+
+  --raw-copper-700: #873912;
+  --raw-copper-600: #964116;
+  --raw-copper-500: #B35322;
+  --raw-copper-400: #DF8147;
+  --raw-copper-300: #EE955E;
+
+  --raw-crema-500: #D7A15E;
+  --raw-crema-400: #E5B675;
+
+  --raw-olive-700: #2E4432;
+  --raw-olive-600: #38513C;
+  --raw-olive-400: #7CA482;
+
+  --raw-terracotta-500: #A53F2B;
+  --raw-terracotta-400: #E07A65;
+
+  /* 2. Espaçamento (escala de 4px) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-24: 6rem;    /* 96px */
+
+  /* 3. Tipografia */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.75rem, 2.6vw, 2.35rem);
+  --text-3xl: clamp(2.15rem, 3.6vw, 3.25rem);
+  --text-display: clamp(2.85rem, 5.4vw, 5.1rem);
+
+  /* 4. Raios */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 999px;
+
+  /* 5. Movimento */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-ui: 240ms;
+  --dur-brand: 620ms;
+
+  /* 6. Dimensões estruturais */
+  --container-max: 1240px;
+  --header-height: 76px;
+}
+
+/* Tema Torra Clara (padrão) */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: var(--raw-alabaster-100);
+  --bg-surface: var(--raw-alabaster-200);
+  --bg-elevated: var(--raw-alabaster-50);
+  --bg-inset: #EDE4D6;
+  --bg-contrast: var(--raw-espresso-900);
+  --bg-header: rgba(250, 246, 240, 0.86);
+
+  --text-primary: #1D140F;
+  --text-secondary: var(--raw-espresso-600);
+  --text-muted: var(--raw-espresso-500);
+  --text-inverse: #FAF6F0;
+  --text-on-accent: #FFFBF5;
+
+  --accent-primary: var(--raw-copper-500);
+  --accent-hover: var(--raw-copper-600);
+  --accent-soft: rgba(179, 83, 34, 0.11);
+  --accent-crema: var(--raw-crema-500);
+  --accent-olive: var(--raw-olive-600);
+  --accent-olive-soft: rgba(56, 81, 60, 0.12);
+  --accent-danger: var(--raw-terracotta-500);
+
+  --border-subtle: rgba(45, 28, 18, 0.12);
+  --border-strong: rgba(45, 28, 18, 0.24);
+  --grid-line: rgba(45, 28, 18, 0.08);
+
+  /* Sombras tingidas em espresso (nunca cinza puro) */
+  --shadow-sm: 0 4px 14px -6px rgba(34, 20, 12, 0.12);
+  --shadow-md: 0 14px 32px -14px rgba(34, 20, 12, 0.18);
+  --shadow-lg: 0 28px 60px -22px rgba(34, 20, 12, 0.28);
+
+  --hero-glow: rgba(179, 83, 34, 0.14);
+  --engraving-blend: multiply;
+  --engraving-opacity: 0.96;
+  --engraving-filter: brightness(1.04) contrast(1.05);
+  --steam-color: 140, 92, 58;
+  --ember-color: 179, 83, 34;
+
+  --ring-focus: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent-primary);
+}
+
+/* Tema Torra Escura */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: var(--raw-espresso-950);
+  --bg-surface: var(--raw-espresso-850);
+  --bg-elevated: var(--raw-espresso-800);
+  --bg-inset: #0E0A08;
+  --bg-contrast: #FAF6F0;
+  --bg-header: rgba(19, 14, 11, 0.84);
+
+  --text-primary: #F7F0E6;
+  --text-secondary: var(--raw-espresso-300);
+  --text-muted: var(--raw-espresso-400);
+  --text-inverse: #19120E;
+  --text-on-accent: #180F0A;
+
+  --accent-primary: var(--raw-copper-400);
+  --accent-hover: var(--raw-copper-300);
+  --accent-soft: rgba(223, 129, 71, 0.16);
+  --accent-crema: var(--raw-crema-400);
+  --accent-olive: var(--raw-olive-400);
+  --accent-olive-soft: rgba(124, 164, 130, 0.16);
+  --accent-danger: var(--raw-terracotta-400);
+
+  --border-subtle: rgba(247, 240, 230, 0.12);
+  --border-strong: rgba(247, 240, 230, 0.24);
+  --grid-line: rgba(247, 240, 230, 0.08);
+
+  --shadow-sm: 0 6px 18px -6px rgba(4, 2, 1, 0.5);
+  --shadow-md: 0 18px 40px -14px rgba(4, 2, 1, 0.62);
+  --shadow-lg: 0 32px 68px -20px rgba(0, 0, 0, 0.72);
+
+  --hero-glow: rgba(223, 129, 71, 0.2);
+  --engraving-blend: normal;
+  --engraving-opacity: 0.9;
+  --engraving-filter: invert(0.92) sepia(0.24) hue-rotate(-10deg) saturate(1.1);
+  --steam-color: 235, 200, 165;
+  --ember-color: 223, 129, 71;
+
+  --ring-focus: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent-primary);
+}
